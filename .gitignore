@@ -1,0 +1,7 @@
+bin/
+obj/
+*.user
+.vs/
+dist/
+# Game and BepInEx assemblies are never committed
+lib/

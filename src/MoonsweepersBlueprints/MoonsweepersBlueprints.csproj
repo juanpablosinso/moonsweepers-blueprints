@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ModTargetFramework Condition="'$(ModTargetFramework)' == ''">net6.0</ModTargetFramework>
+    <TargetFramework>$(ModTargetFramework)</TargetFramework>
+    <LangVersion>10</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>MoonsweepersBlueprints</AssemblyName>
+    <RootNamespace>MoonsweepersBlueprints</RootNamespace>
+    <Version>1.0.0</Version>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <!-- Game folder, pass your own with -p:GameDir=... -->
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Moon Sweepers</GameDir>
+    <BepInExCoreDir Condition="'$(BepInExCoreDir)' == ''">$(GameDir)\BepInEx\core</BepInExCoreDir>
+    <InteropDir Condition="'$(InteropDir)' == ''">$(GameDir)\BepInEx\interop</InteropDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <CoreReference Include="BepInEx.Core;BepInEx.Unity.IL2CPP;Il2CppInterop.Runtime;Il2CppInterop.Common;0Harmony" />
+    <InteropReference Include="Assembly-CSharp;Il2Cppmscorlib;UnityEngine;UnityEngine.CoreModule;UnityEngine.PhysicsModule;UnityEngine.UIModule;UnityEngine.UI;Unity.TextMeshPro;UnityEngine.TextRenderingModule;Unity.InputSystem" />
+    <Reference Include="@(CoreReference)">
+      <HintPath>$(BepInExCoreDir)\%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="@(InteropReference)">
+      <HintPath>$(InteropDir)\%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
